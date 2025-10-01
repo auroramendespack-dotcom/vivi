@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Serviços - Tabela de Preços</title>
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --border: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+            border-radius: 3px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        thead {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        tr:hover {
+            background-color: rgba(106, 17, 203, 0.05);
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--success);
+            text-align: right;
+        }
+        
+        .minutes {
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .combo-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            background: var(--accent);
+            color: white;
+        }
+        
+        .combo-1 { background: #6a11cb; }
+        .combo-2 { background: #2575fc; }
+        .combo-3 { background: #ff6b6b; }
+        .combo-4 { background: #28a745; }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Catálogo de Serviços</h1>
+            <p class="subtitle">Confira nossa tabela completa de combinações e preços</p>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color combo-1"></div>
+                    <span>Serviços Básicos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color combo-2"></div>
+                    <span>Combinações Simples</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color combo-3"></div>
+                    <span>Combinações Intermediárias</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color combo-4"></div>
+                    <span>Combinações Completas</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Combinação</th>
+                        <th class="minutes">Minutos</th>
+                        <th class="price">Preço (R$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Base (nenhum extra)</td>
+                        <td class="minutes">3</td>
+                        <td class="price">30,00</td>
+                    </tr>
+                    <tr>
+                        <td>anal</td>
+                        <td class="minutes">3</td>
+                        <td class="price">39,99</td>
+                    </tr>
+                    <tr>
+                        <td>fetiches simples</td>
+                        <td class="minutes">3</td>
+                        <td class="price">39,99</td>
+                    </tr>
+                    <tr>
+                        <td>2 min</td>
+                        <td class="minutes">5</td>
+                        <td class="price">44,99</td>
+                    </tr>
+                    <tr>
+                        <td>anal + fetiches simples</td>
+                        <td class="minutes">3</td>
+                        <td class="price">49,98</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + anal</td>
+                        <td class="minutes">5</td>
+                        <td class="price">54,98</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + fetiches simples</td>
+                        <td class="minutes">5</td>
+                        <td class="price">54,98</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td class="minutes">8</td>
+                        <td class="price">59,99</td>
+                    </tr>
+                    <tr>
+                        <td>fetiches extremos</td>
+                        <td class="minutes">3</td>
+                        <td class="price">59,99</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + anal + fetiches simples</td>
+                        <td class="minutes">5</td>
+                        <td class="price">64,97</td>
+                    </tr>
+                    <tr>
+                        <td>5 min + anal</td>
+                        <td class="minutes">8</td>
+                        <td class="price">69,98</td>
+                    </tr>
+                    <tr>
+                        <td>5 min + fetiches simples</td>
+                        <td class="minutes">8</td>
+                        <td class="price">69,98</td>
+                    </tr>
+                    <tr>
+                        <td>anal + fetiches extremos</td>
+                        <td class="minutes">3</td>
+                        <td class="price">69,98</td>
+                    </tr>
+                    <tr>
+                        <td>fetiches simples + fetiches extremos</td>
+                        <td class="minutes">3</td>
+                        <td class="price">69,98</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min</td>
+                        <td class="minutes">10</td>
+                        <td class="price">74,98</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + fetiches extremos</td>
+                        <td class="minutes">5</td>
+                        <td class="price">74,98</td>
+                    </tr>
+                    <tr>
+                        <td>anal + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">3</td>
+                        <td class="price">79,97</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + anal</td>
+                        <td class="minutes">10</td>
+                        <td class="price">84,97</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + fetiches simples</td>
+                        <td class="minutes">10</td>
+                        <td class="price">84,97</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + anal + fetiches extremos</td>
+                        <td class="minutes">5</td>
+                        <td class="price">84,97</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">5</td>
+                        <td class="price">84,97</td>
+                    </tr>
+                    <tr>
+                        <td>5 min + fetiches extremos</td>
+                        <td class="minutes">8</td>
+                        <td class="price">89,98</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + anal + fetiches simples</td>
+                        <td class="minutes">10</td>
+                        <td class="price">94,96</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + anal + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">5</td>
+                        <td class="price">94,96</td>
+                    </tr>
+                    <tr>
+                        <td>5 min + anal + fetiches extremos</td>
+                        <td class="minutes">8</td>
+                        <td class="price">99,97</td>
+                    </tr>
+                    <tr>
+                        <td>5 min + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">8</td>
+                        <td class="price">99,97</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + fetiches extremos</td>
+                        <td class="minutes">10</td>
+                        <td class="price">104,97</td>
+                    </tr>
+                    <tr>
+                        <td>5 min + anal + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">8</td>
+                        <td class="price">109,96</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + anal + fetiches extremos</td>
+                        <td class="minutes">10</td>
+                        <td class="price">114,96</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">10</td>
+                        <td class="price">114,96</td>
+                    </tr>
+                    <tr>
+                        <td>2 min + 5 min + anal + fetiches simples + fetiches extremos</td>
+                        <td class="minutes">10</td>
+                        <td class="price">124,95</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>© 2023 Catálogo de Serviços. Todos os preços estão sujeitos a alteração sem aviso prévio.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionar classes de cor baseadas na complexidade da combinação
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const comboText = row.cells[0].textContent.toLowerCase();
+                const extrasCount = (comboText.match(/\+/g) || []).length;
+                
+                if (extrasCount === 0) {
+                    row.cells[0].innerHTML += ' <span class="combo-badge combo-1">Básico</span>';
+                } else if (extrasCount === 1) {
+                    row.cells[0].innerHTML += ' <span class="combo-badge combo-2">Simples</span>';
+                } else if (extrasCount === 2) {
+                    row.cells[0].innerHTML += ' <span class="combo-badge combo-3">Intermediário</span>';
+                } else {
+                    row.cells[0].innerHTML += ' <span class="combo-badge combo-4">Completo</span>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
